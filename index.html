@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NATTYBULK — train with purpose. Explore workouts, build your split, and fuel your progress.">
+<title>NATTYBULK | Built By Consistency</title>
+<style>
+:root{--bg:#080b09;--panel:#101612;--panel2:#151e18;--green:#9cff35;--green2:#c0ff79;--text:#f4f7f2;--muted:#9ba69b;--line:#263329}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;line-height:1.55}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#080b09eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:950;letter-spacing:2px;font-size:1.35rem}.brand span{color:var(--green)}nav{display:flex;gap:26px;color:#c5cec4;font-size:.92rem}nav a:hover{color:var(--green)}.menu{display:none;background:none;border:1px solid var(--line);color:white;padding:8px 11px;border-radius:8px}
+.hero{min-height:620px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:70px 0 80px;position:relative}.eyebrow{color:var(--green);font-size:.78rem;font-weight:800;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:clamp(3.2rem,7vw,6.4rem);line-height:.94;letter-spacing:-4px;margin:18px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero p{max-width:520px;color:var(--muted);font-size:1.08rem}.actions{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:7px;font-weight:850;border:1px solid var(--green);cursor:pointer}.primary{background:var(--green);color:#0b1009}.secondary{color:var(--text);background:transparent;border-color:#465348}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.hero-art{height:440px;border:1px solid #344435;border-radius:18px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#263c25 0,#142018 35%,#0b100c 72%)}.hero-art:before{content:"";position:absolute;width:270px;height:370px;border:2px solid #9cff3540;border-radius:48% 48% 35% 35%;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 90px #9cff3520}.hero-art:after{content:"NB";position:absolute;inset:0;display:grid;place-items:center;font-size:12rem;font-weight:1000;color:#d8ffd00d;letter-spacing:-15px}.art-label{position:absolute;bottom:22px;left:24px;color:var(--green);font-size:.75rem;letter-spacing:3px;font-weight:800}.art-lines{position:absolute;inset:12%;border:1px solid #9cff3526;transform:rotate(25deg);border-radius:50%}
+section{padding:82px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px}.section-head h2{font-size:clamp(2rem,4vw,3rem);line-height:1;margin:10px 0}.section-head p{color:var(--muted);max-width:440px;margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}.card .tag{color:var(--green);font-size:.72rem;letter-spacing:2px;font-weight:850}.card h3{font-size:1.25rem;margin:12px 0 7px}.card p{color:var(--muted);margin:0}.card:hover{border-color:#8fce56;transform:translateY(-3px);transition:.2s}.icon{height:48px;width:48px;border-radius:10px;background:#1d2a1d;color:var(--green);display:grid;place-items:center;font-size:1.4rem;margin-bottom:18px}
+.dark-band{background:linear-gradient(120deg,#101811,#0b100c);border-block:1px solid var(--line)}.split{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}.tool{background:var(--panel);border:1px solid var(--line);padding:25px;border-radius:13px}.tool h3{margin-top:0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:6px}.field input,.field select{width:100%;background:#080d09;border:1px solid #354338;color:white;padding:11px;border-radius:7px}.result{margin-top:16px;padding:15px;background:#1b291a;border-left:3px solid var(--green);border-radius:6px;display:none}.result strong{color:var(--green);font-size:1.4rem}.wide{grid-column:1/-1}.exercise-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.exercise{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:9px}.exercise b{display:block}.exercise small{color:var(--muted)}.filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter button{background:transparent;color:#dce4d9;border:1px solid var(--line);padding:8px 13px;border-radius:30px;cursor:pointer}.filter button.active,.filter button:hover{background:var(--green);color:#0b1009;border-color:var(--green)}
+.cta{padding:55px;border:1px solid #45613a;border-radius:16px;background:radial-gradient(ellipse at 90% 20%,#263c20,#101811 55%)}.cta h2{font-size:clamp(2rem,4vw,3.5rem);margin:8px 0}.cta p{color:var(--muted);max-width:600px}footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.88rem}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:55px}.hero-art{height:300px}.grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}nav{display:none;position:absolute;top:76px;left:0;right:0;background:#0b100c;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}nav.open{display:flex}.menu{display:block}}
+@media(max-width:540px){.grid,.exercise-list{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.hero h1{letter-spacing:-2px}.section-head{display:block}.cta{padding:28px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">NATTY<span>BULK</span></a><button class="menu" id="menuBtn" aria-label="Open menu">☰</button><nav id="nav"><a href="#training">Training</a><a href="#library">Exercise library</a><a href="#tools">Tools</a><a href="#about">About</a></nav></div></header>
+<main>
+<div class="wrap hero">
+ <div><div class="eyebrow">Natural training • Real progress</div><h1>BUILT BY<br><em>CONSISTENCY.</em></h1><p>Train with purpose. Build strength the natural way. NATTYBULK brings practical workouts, exercise education, and simple tools together in one place.</p><div class="actions"><a class="btn primary" href="#training">Explore training ↗</a><a class="btn secondary" href="#tools">Try the calculators</a></div></div>
+ <div class="hero-art"><div class="art-lines"></div><div class="art-label">NATTYBULK / TRAIN SMARTER</div></div>
+</div>
+<section id="training"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Your next session starts here</div><h2>TRAIN WITH INTENT.</h2></div><p>Simple training principles. Consistent effort. A plan you can actually stick to.</p></div><div class="grid">
+ <article class="card"><div class="icon">↗</div><span class="tag">01 / PROGRAMMING</span><h3>Build your split</h3><p>Choose your training days and focus. Generate a starter routine you can adapt to your level.</p></article>
+ <article class="card"><div class="icon">▤</div><span class="tag">02 / EDUCATION</span><h3>Learn the movements</h3><p>Explore compound lifts and accessory exercises with clear muscle-group information.</p></article>
+ <article class="card"><div class="icon">◎</div><span class="tag">03 / PROGRESSION</span><h3>Track the basics</h3><p>Use repeatable sessions, sound technique, and gradual progression to build over time.</p></article>
+ </div></div></section>
+<section class="dark-band" id="library"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Move better. Get stronger.</div><h2>EXERCISE LIBRARY.</h2></div><p>A starter collection of foundational movements. Select a muscle group to filter the list.</p></div><div class="filter" id="filters"><button class="active" data-filter="All">All</button><button data-filter="Chest">Chest</button><button data-filter="Back">Back</button><button data-filter="Shoulders">Shoulders</button><button data-filter="Legs">Legs</button><button data-filter="Arms">Arms</button></div><div class="exercise-list" id="exerciseList"></div></div></section>
+<section id="tools"><div class="wrap"><div class="section-head"><div><div class="eyebrow">Useful numbers, not guesswork</div><h2>YOUR FITNESS TOOLS.</h2></div><p>Estimates are starting points. Adjust based on progress, activity, and how you feel.</p></div><div class="split">
+ <div class="tool"><h3>Calorie & protein estimator</h3><div class="fields">
+ <div class="field"><label for="weight">Weight (kg)</label><input id="weight" type="number" min="30" max="300" value="80"></div>
+ <div class="field"><label for="height">Height (cm)</label><input id="height" type="number" min="100" max="230" value="178"></div>
+ <div class="field"><label for="age">Age</label><input id="age" type="number" min="16" max="90" value="27"></div>
+ <div class="field"><label for="sex">Calculation setting</label><select id="sex"><option value="male">Male</option><option value="female">Female</option></select></div>
+ <div class="field wide"><label for="activity">Activity level</label><select id="activity"><option value="1.2">Mostly sitting / little exercise</option><option value="1.375">Light exercise (1–3 days/week)</option><option value="1.55" selected>Moderate exercise (3–5 days/week)</option><option value="1.725">Hard exercise (6–7 days/week)</option></select></div>
+ <div class="field wide"><label for="goal">Goal</label><select id="goal"><option value="-300">Fat loss (approx. -300 kcal)</option><option value="0">Maintain weight</option><option value="200" selected>Lean gain (approx. +200 kcal)</option></select></div>
+ </div><button class="btn primary" style="margin-top:16px" id="calcBtn">Calculate</button><div class="result" id="calcResult" aria-live="polite"></div><p style="font-size:.76rem;color:var(--muted);margin-top:14px">Uses a standard BMR estimate. Not medical or individualized nutrition advice. Protein range shown is 1.6–2.2 g/kg/day.</p></div>
+ <div class="tool"><h3>Quick workout builder</h3><div class="fields">
+ <div class="field"><label for="days">Days per week</label><select id="days"><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option></select></div>
+ <div class="field"><label for="level">Experience</label><select id="level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div>
+ <div class="field wide"><label for="focus">Main focus</label><select id="focus"><option>Balanced muscle growth</option><option>Upper body</option><option>Lower body</option><option>Strength fundamentals</option></select></div>
+ </div><button class="btn primary" style="margin-top:16px" id="buildBtn">Build my split</button><div class="result" id="workoutResult" aria-live="polite"></div></div>
+ </div></div></section>
+<section id="about"><div class="wrap"><div class="cta"><div class="eyebrow">Natural. Consistent. Strong.</div><h2>NO SHORTCUTS.<br>JUST SOLID WORK.</h2><p>NATTYBULK is for lifters who care about training intelligently, learning the fundamentals, and earning progress one session at a time.</p><a class="btn primary" href="#training">Start training ↗</a></div></div></section>
+</main>
+<footer><div class="wrap foot"><div><b class="brand">NATTY<span style="color:var(--green)">BULK</span></b><div>Built by consistency.</div></div><div>© <span id="year"></span> NATTYBULK. Keep showing up.</div></div></footer>
+<script>
+const exercises=[
+["Barbell bench press","Chest","Chest • Triceps • Front delts","Compound push"],
+["Incline dumbbell press","Chest","Upper chest • Front delts • Triceps","Compound push"],
+["Cable fly","Chest","Chest","Isolation"],
+["Pull-up","Back","Lats • Upper back • Biceps","Compound pull"],
+["Chest-supported row","Back","Mid-back • Lats • Rear delts","Compound pull"],
+["Straight-arm pulldown","Back","Lats","Isolation"],
+["Overhead press","Shoulders","Front delts • Triceps","Compound push"],
+["Dumbbell lateral raise","Shoulders","Side delts","Isolation"],
+["Reverse pec deck","Shoulders","Rear delts • Upper back","Isolation"],
+["Barbell squat","Legs","Quads • Glutes • Core","Compound"],
+["Romanian deadlift","Legs","Hamstrings • Glutes • Back","Compound"],
+["Leg extension","Legs","Quadriceps","Isolation"],
+["Dumbbell curl","Arms","Biceps","Isolation"],
+["Cable triceps pressdown","Arms","Triceps","Isolation"]
+];
+const list=document.getElementById("exerciseList");
+function renderExercises(filter="All"){list.innerHTML=exercises.filter(e=>filter==="All"||e[1]===filter).map(e=>`<article class="exercise"><b>${e[0]}</b><small>${e[1]} · ${e[3]}</small><div style="font-size:.84rem;color:#b7c2b5;margin-top:8px">${e[2]}</div></article>`).join("")}
+renderExercises();
+document.querySelectorAll("#filters button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("#filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderExercises(b.dataset.filter)}));
+document.getElementById("calcBtn").onclick=()=>{
+ const w=+weight.value,h=+height.value,a=+age.value, s=sex.value==="male"?5:-161, act=+activity.value,g=+goal.value;
+ if(!w||!h||!a||w<30||h<100||a<16){calcResult.style.display="block";calcResult.textContent="Enter valid age, height, and weight.";return}
+ const bmr=10*w+6.25*h-5*a+s, maintenance=Math.round(bmr*act/50)*50, target=Math.round((maintenance+g)/50)*50;
+ calcResult.style.display="block";calcResult.innerHTML=`Estimated maintenance: <strong>${maintenance.toLocaleString()} kcal/day</strong><br>Goal estimate: <strong>${target.toLocaleString()} kcal/day</strong><br>Protein guide: <strong>${Math.round(w*1.6)}–${Math.round(w*2.2)} g/day</strong>`;
+};
+document.getElementById("buildBtn").onclick=()=>{
+ const d=+days.value,l=level.value,f=focus.value;
+ let plans={3:["Full Body A","Full Body B","Full Body C"],4:["Upper A","Lower A","Upper B","Lower B"],5:["Push","Pull","Legs","Upper","Lower"],6:["Push A","Pull A","Legs A","Push B","Pull B","Legs B"]};
+ let moves={"Balanced muscle growth":"Prioritize one compound lift, then 3–4 accessories.","Upper body":"Emphasize presses, rows, vertical pulls, and delts.","Lower body":"Emphasize squat patterns, hinges, and single-leg work.","Strength fundamentals":"Start with a main lift, use controlled technique, and keep assistance work simple."};
+ workoutResult.style.display="block";workoutResult.innerHTML=`<strong>${d}-day ${l.toLowerCase()} plan</strong><br>${plans[d].map((p,i)=>`${i+1}. ${p}`).join("<br>")}<br><br>${moves[f]}<br><small>Allow recovery between demanding sessions. Adjust volume to your experience.</small>`;
+};
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("menuBtn").onclick=()=>document.getElementById("nav").classList.toggle("open");
+document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>document.getElementById("nav").classList.remove("open"));
+</script>
+</body></html>
