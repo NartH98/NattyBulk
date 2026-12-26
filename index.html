@@ -1,146 +1,193 @@
 <!doctype html>
-<!-- NATTYBULK Update 004: larger interactive anatomy map with trapezius and forearm targets. -->
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0d0c">
-<title>NATTYBULK — Update 002</title>
+<title>NATTYBULK</title>
 <style>
-:root{--bg:#0b0e0c;--panel:#121714;--panel2:#171f1a;--line:#29352d;--text:#edf4ef;--muted:#9ba99f;--green:#a5f05b;--green2:#70bd37;--danger:#ff806f}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,Segoe UI,Arial}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,92%);margin:auto}.top{position:sticky;top:0;z-index:10;background:#0b0e0cf2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:950;letter-spacing:.12em;font-size:1.2rem;color:white;text-decoration:none}.brand span{color:var(--green)}.navlinks{display:flex;gap:7px;flex-wrap:wrap}.navlinks button,.ghost{border:1px solid transparent;background:transparent;color:var(--muted);padding:9px 12px;border-radius:8px}.navlinks button:hover,.navlinks button.active{color:var(--green);border-color:var(--line);background:var(--panel)}.hero{padding:76px 0 55px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 20%,#28401c66,transparent 40%)}.eyebrow{color:var(--green);font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{font-size:clamp(3rem,8vw,6.8rem);line-height:.92;letter-spacing:-.07em;margin:18px 0}.hero h1 em{font-style:normal;color:var(--green)}.hero p{max-width:650px;color:var(--muted);font-size:1.1rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:8px;background:var(--green);color:#10170c;font-weight:850;padding:11px 17px}.btn:hover{background:#c0ff82}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.section{padding:58px 0;border-bottom:1px solid var(--line);scroll-margin-top:85px}.sectionhead{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:24px}.section h2{font-size:clamp(2rem,5vw,3.2rem);line-height:1;margin:7px 0;letter-spacing:-.045em}.sub{color:var(--muted);max-width:680px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:19px}.card h3{margin:0 0 7px}.span4{grid-column:span 4}.span6{grid-column:span 6}.span8{grid-column:span 8}.span12{grid-column:span 12}.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid #3c5735;color:var(--green);border-radius:99px;padding:3px 9px;font-size:.75rem;margin:3px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.field{display:flex;flex-direction:column;gap:6px;margin:9px 0}.field label{font-size:.82rem;color:var(--muted)}input,select{width:100%;background:#0b100d;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--text);min-width:0}input:focus,select:focus{outline:1px solid var(--green)}.filters button{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:7px 13px}.filters button.active{background:#20301a;color:var(--green);border-color:#547a3d}.exercise{min-height:160px}.exercise .muscles{color:var(--green);font-size:.82rem}.exercise p{color:var(--muted);font-size:.9rem;margin:8px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.table{width:100%;border-collapse:collapse;font-size:.9rem}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}.list{padding-left:19px;color:var(--muted)}.list li{margin:6px 0}.notice{border-left:3px solid var(--green);padding:10px 13px;background:#172116;color:var(--muted);font-size:.88rem;border-radius:0 8px 8px 0}.stat{font-size:2rem;font-weight:900;color:var(--green)}.hidden{display:none!important}.setrow{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:8px;align-items:end}.footer{padding:32px 0;color:var(--muted);font-size:.85rem}.danger{color:var(--danger)}@media(max-width:760px){.nav{height:auto;min-height:68px;align-items:flex-start;padding:14px 0;flex-direction:column}.navlinks{width:100%;overflow:auto;flex-wrap:nowrap}.navlinks button{white-space:nowrap}.span4,.span6,.span8{grid-column:span 12}.hero{padding:55px 0}.sectionhead{display:block}.setrow{grid-template-columns:1fr 1fr}.setrow button{grid-column:span 2}}
-
-/* Update 002 — clean anatomy landing section */
-#library{display:none!important}
-.navlinks button[data-go="library"]{display:none!important}
-.hero{padding:52px 0 22px;text-align:center;border-bottom:0;background:radial-gradient(ellipse at 50% 20%,#28401c66,transparent 58%)}
-.hero .wrap{display:flex;flex-direction:column;align-items:center}
-.hero h1{font-size:clamp(3.1rem,9vw,7.2rem);margin:12px 0 0;line-height:.9}
-.hero .eyebrow{font-size:.78rem}
-.anatomy-landing{padding:0 0 48px;border-bottom:1px solid var(--line);text-align:center}
-.anatomy-art{display:block;width:min(100%,920px);height:auto;margin:0 auto;object-fit:contain}
-.muscle-names{display:flex;justify-content:center;align-items:center;gap:12px 28px;flex-wrap:wrap;margin:18px auto 0;padding:0;list-style:none;color:var(--text);font-size:clamp(.9rem,2vw,1.05rem);font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.muscle-names li{white-space:nowrap}
-@media(max-width:760px){.hero{padding:40px 0 15px}.anatomy-landing{padding-bottom:32px}.muscle-names{gap:10px 16px;letter-spacing:.08em}}
-
-
-/* Update 004 — enlarged anatomy map + expanded muscle hotspots */
-.anatomy-intro{margin:0 auto 14px;text-align:center}.anatomy-intro p{color:var(--muted);margin:5px 0 0}.anatomy-stage{position:relative;width:min(100%,1120px);margin:0 auto;line-height:0}.anatomy-art{width:100%;display:block}.anatomy-hotspots{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.hotspot{cursor:pointer;outline:none}.hotspot ellipse,.hotspot rect,.hotspot path{fill:rgba(165,240,91,0);stroke:rgba(165,240,91,0);stroke-width:5;vector-effect:non-scaling-stroke;transition:fill .15s,stroke .15s}.hotspot:hover ellipse,.hotspot:hover rect,.hotspot:hover path,.hotspot:focus-visible ellipse,.hotspot:focus-visible rect,.hotspot:focus-visible path,.hotspot.selected ellipse,.hotspot.selected rect,.hotspot.selected path{fill:rgba(165,240,91,.28);stroke:var(--green)}.anatomy-tooltip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#101711ed;border:1px solid #547a3d;color:var(--green);padding:7px 13px;border-radius:99px;font-size:.82rem;font-weight:800;line-height:1.2;pointer-events:none;white-space:nowrap}.muscle-detail{display:grid;grid-template-columns:minmax(180px, .8fr) 1.2fr;gap:18px;align-items:center;width:min(100%,1120px);margin:17px auto 0;text-align:left}.muscle-detail h3{font-size:1.35rem;margin:3px 0}.muscle-exercise-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.muscle-exercise{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#0d120f}.muscle-exercise b{display:block;font-size:.9rem}.muscle-exercise small{color:var(--muted)}
-@media(max-width:650px){.muscle-detail{grid-template-columns:1fr}.muscle-exercise-list{grid-template-columns:1fr 1fr}.anatomy-tooltip{bottom:5px;font-size:.72rem}}
-</style></head>
-<body>
-<header class="top"><div class="wrap nav"><a class="brand" href="#home">NATTY<span>BULK</span></a><nav class="navlinks" aria-label="Main navigation"><button data-go="programs">Programs</button><button data-go="tracker">Tracker</button><button data-go="nutrition">Nutrition</button><button data-go="account">My profile</button></nav></div></header>
-<main id="home"><section class="hero"><div class="wrap"><div class="eyebrow">Natural training • Real progress</div><h1>BUILT BY<br><em>CONSISTENCY.</em></h1></div></section>
-<section class="anatomy-landing" aria-label="Interactive muscle anatomy"><div class="wrap">
-<div class="anatomy-intro"><div class="eyebrow">INTERACTIVE MUSCLE MAP</div><p>Hover over a muscle to identify it. Select it to see the best exercises.</p></div>
-<div class="anatomy-stage" id="anatomyStage">
-<img class="anatomy-art" src="anatomy-atlas.png" alt="Front and back anatomical muscle illustrations">
-<svg class="anatomy-hotspots" viewBox="0 0 1536 1024" role="group" aria-label="Selectable muscle groups">
-<g class="hotspot" data-muscle="Shoulders" tabindex="0" role="button" aria-label="Shoulders"><ellipse cx="350" cy="203" rx="63" ry="55"/><ellipse cx="557" cy="203" rx="63" ry="55"/><ellipse cx="941" cy="210" rx="55" ry="48"/><ellipse cx="1197" cy="210" rx="55" ry="48"/></g>
-<g class="hotspot" data-muscle="Traps" tabindex="0" role="button" aria-label="Trapezius muscles"><path d="M1068 92 C1045 135 1010 158 963 183 L1000 231 Q1038 220 1068 195 Q1098 220 1136 231 L1173 183 C1126 158 1091 135 1068 92 Z"/></g>
-<g class="hotspot" data-muscle="Chest" tabindex="0" role="button" aria-label="Chest"><ellipse cx="398" cy="235" rx="67" ry="53"/><ellipse cx="504" cy="235" rx="67" ry="53"/></g>
-<g class="hotspot" data-muscle="Biceps" tabindex="0" role="button" aria-label="Biceps"><ellipse cx="325" cy="303" rx="31" ry="78" transform="rotate(15 325 303)"/><ellipse cx="580" cy="303" rx="31" ry="78" transform="rotate(-15 580 303)"/></g>
-<g class="hotspot" data-muscle="Triceps" tabindex="0" role="button" aria-label="Triceps"><ellipse cx="944" cy="325" rx="35" ry="78" transform="rotate(15 944 325)"/><ellipse cx="1195" cy="325" rx="35" ry="78" transform="rotate(-15 1195 325)"/></g>
-<g class="hotspot" data-muscle="Forearms" tabindex="0" role="button" aria-label="Forearms"><path d="M302 320 C290 354 272 407 250 462 Q264 480 280 460 C300 415 315 370 333 340 Z"/><path d="M603 340 C620 370 635 415 655 460 Q671 480 686 462 C665 407 647 354 634 320 Z"/><path d="M925 340 C910 380 890 423 862 466 Q876 484 892 467 C916 430 935 385 950 350 Z"/><path d="M1210 350 C1225 385 1244 430 1268 467 Q1284 484 1298 466 C1270 423 1250 380 1235 340 Z"/></g>
-<g class="hotspot" data-muscle="Abs" tabindex="0" role="button" aria-label="Abdominals"><rect x="420" y="270" width="75" height="178" rx="34"/></g>
-<g class="hotspot" data-muscle="Quadriceps" tabindex="0" role="button" aria-label="Quadriceps"><ellipse cx="375" cy="535" rx="39" ry="105"/><ellipse cx="526" cy="535" rx="39" ry="105"/></g>
-<g class="hotspot" data-muscle="Calves" tabindex="0" role="button" aria-label="Calves"><ellipse cx="373" cy="757" rx="39" ry="78"/><ellipse cx="529" cy="757" rx="39" ry="78"/><ellipse cx="1004" cy="754" rx="39" ry="78"/><ellipse cx="1138" cy="754" rx="39" ry="78"/></g>
-<g class="hotspot" data-muscle="Back" tabindex="0" role="button" aria-label="Back and lats"><path d="M1017 218 Q1070 185 1123 218 L1153 340 Q1110 390 1070 372 Q1030 390 987 340 Z"/></g>
-<g class="hotspot" data-muscle="Glutes" tabindex="0" role="button" aria-label="Glutes"><ellipse cx="1034" cy="445" rx="48" ry="58"/><ellipse cx="1106" cy="445" rx="48" ry="58"/></g>
-<g class="hotspot" data-muscle="Hamstrings" tabindex="0" role="button" aria-label="Hamstrings"><ellipse cx="1016" cy="565" rx="38" ry="100"/><ellipse cx="1126" cy="565" rx="38" ry="100"/></g>
-</svg><div class="anatomy-tooltip" id="anatomyTooltip" role="status" aria-live="polite">Select a highlighted muscle</div>
-</div>
-<div class="muscle-detail card" id="muscleDetail" aria-live="polite"><div><div class="eyebrow">MUSCLE GUIDE</div><h3 id="muscleTitle">Choose a muscle</h3><p class="muted" id="muscleDescription">Select any highlighted area on the front or back anatomy figure to explore exercises.</p></div><div id="muscleExercises" class="muscle-exercise-list"><span class="tag">Hover to identify</span><span class="tag">Click to explore</span></div></div>
-</div></section>
-<section class="section" id="library"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">01 / Education</div><h2>EXERCISE LIBRARY.</h2><p class="sub">Browse movements by muscle group. Each exercise includes target muscles and a practical technique cue.</p></div><div class="stat" id="exerciseCount">20+</div></div><div class="toolbar filters" id="muscleFilters"><button class="active" data-filter="All">All</button><button data-filter="Chest">Chest</button><button data-filter="Back">Back</button><button data-filter="Shoulders">Shoulders</button><button data-filter="Legs">Legs</button><button data-filter="Arms">Arms</button><input id="exerciseSearch" placeholder="Search exercises…" style="max-width:220px"></div><div class="grid" id="exerciseGrid"></div></div></section>
-<section class="section" id="programs"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">02 / Programming</div><h2>TRAIN WITH A PLAN.</h2><p class="sub">Choose a proven split and experience level. Use the suggested days as a starting point and adjust recovery as needed.</p></div></div><div class="grid"><div class="card span4"><h3>Choose your program</h3><div class="field"><label>Training split</label><select id="programSelect"><option value="ppl">Push / Pull / Legs</option><option value="upperlower">Upper / Lower</option><option value="bro">Body-part split</option><option value="fullbody">Full Body</option></select></div><div class="field"><label>Experience</label><select id="levelSelect"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div><button class="btn" id="buildProgram">Generate program</button></div><div class="card span8"><div class="row"><div><div class="eyebrow">Your weekly outline</div><h3 id="programTitle">Push / Pull / Legs</h3></div><span class="tag" id="programLevel">Intermediate</span></div><div id="programOutput" class="muted"></div><p class="notice">Start with manageable loads and leave roughly 1–3 good reps in reserve on most working sets. Add reps or a small amount of weight when all sets are controlled.</p></div></div></div></section>
-<section class="section" id="tracker"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">03 / Progression</div><h2>WORKOUT TRACKER.</h2><p class="sub">Record your exercises, sets, reps and weights. Your log stays in this browser on this device.</p></div><div class="stat" id="sessionCount">0</div></div><div class="grid"><div class="card span4"><h3>Log a set</h3><div class="field"><label>Exercise</label><input id="logExercise" list="exerciseOptions" placeholder="e.g. Bench press"><datalist id="exerciseOptions"></datalist></div><div class="row"><div class="field"><label>Weight (kg)</label><input id="logWeight" type="number" min="0" step="0.5" placeholder="60"></div><div class="field"><label>Reps</label><input id="logReps" type="number" min="1" step="1" placeholder="10"></div></div><button class="btn" id="addSet">Save set</button><p id="logMessage" class="muted" aria-live="polite"></p></div><div class="card span8"><div class="row"><h3>Training history</h3><button class="ghost danger" id="clearLogs" style="flex:0">Clear history</button></div><div id="workoutHistory" class="muted">No sets logged yet. Your first session starts here.</div></div></div></div></section>
-<section class="section" id="nutrition"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">04 / Fuel & recovery</div><h2>NUTRITION PLANNER.</h2><p class="sub">Estimate daily calories and protein, then use the meal ideas to build a simple day of eating.</p></div></div><div class="grid"><div class="card span4"><h3>Your details</h3><div class="row"><div class="field"><label>Weight (kg)</label><input id="nWeight" type="number" value="89"></div><div class="field"><label>Height (cm)</label><input id="nHeight" type="number" value="178"></div></div><div class="row"><div class="field"><label>Age</label><input id="nAge" type="number" value="27"></div><div class="field"><label>Sex used for estimate</label><select id="nSex"><option value="male">Male</option><option value="female">Female</option></select></div></div><div class="field"><label>Activity</label><select id="nActivity"><option value="1.2">Mostly sitting</option><option value="1.375">Light activity</option><option value="1.55" selected>Training 3–5 days/week</option><option value="1.725">Hard training 6–7 days/week</option></select></div><div class="field"><label>Goal</label><select id="nGoal"><option value="-300">Fat loss (gentle deficit)</option><option value="0">Maintain weight</option><option value="250" selected>Lean gain (small surplus)</option></select></div><button class="btn" id="calcNutrition">Calculate targets</button></div><div class="card span8"><div class="grid"><div class="span4"><div class="muted">Daily calories</div><div class="stat" id="calorieResult">—</div></div><div class="span4"><div class="muted">Protein range</div><div class="stat" id="proteinResult">—</div><small class="muted">grams / day</small></div><div class="span4"><div class="muted">Starting point</div><div class="stat" id="fatResult">—</div><small class="muted">fat g / day (estimate)</small></div></div><hr style="border-color:var(--line);margin:20px 0"><h3>Simple meal ideas</h3><div class="grid"><div class="span6"><b>Breakfast</b><p class="muted">Eggs, Greek yogurt, oats and fruit.</p><b>Lunch</b><p class="muted">Chicken, rice, salad and olive oil.</p></div><div class="span6"><b>Snack</b><p class="muted">Tuna sandwich or yogurt with fruit.</p><b>Dinner</b><p class="muted">Lean beef or fish, potatoes and vegetables.</p></div></div><p class="notice">Calorie needs are estimates, not medical advice. Track your average body weight for 2–3 weeks and adjust gradually. Protein range uses 1.6–2.2 g/kg/day.</p></div></div></div></section>
-<section class="section" id="account"><div class="wrap"><div class="sectionhead"><div><div class="eyebrow">05 / Your space</div><h2>MY PROFILE.</h2><p class="sub">Save your basic training profile on this device to prefill your tools next time.</p></div></div><div class="grid"><div class="card span6"><h3>Training profile</h3><div class="field"><label>Display name</label><input id="profileName" placeholder="Your name"></div><div class="row"><div class="field"><label>Current weight (kg)</label><input id="profileWeight" type="number" placeholder="89"></div><div class="field"><label>Training experience</label><select id="profileLevel"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></div></div><button class="btn" id="saveProfile">Save profile</button><span id="profileMessage" class="muted" aria-live="polite"></span></div><div class="card span6"><h3>Your progress at a glance</h3><div class="grid"><div class="span6"><div class="muted">Sets recorded</div><div class="stat" id="profileSets">0</div></div><div class="span6"><div class="muted">Profile status</div><div class="stat" style="font-size:1.4rem" id="profileStatus">Not set</div></div></div><p class="notice">This starter version does not create online accounts or sync between devices. Your profile and workout log are stored locally in this browser. Do not use this as secure storage for sensitive information.</p><button class="ghost danger" id="eraseData">Erase my saved data</button></div></div></div></section>
-
-
-
-</main><footer class="footer"><div class="wrap"><b>NATTYBULK</b> · Built by consistency. <span style="float:right">Train smart. Stay natural. Keep showing up.</span></div></footer>
-<script>
-const exercises=[
-['Barbell bench press','Chest','Pectorals','Triceps, front delts','Keep shoulder blades stable; lower with control.'],['Incline dumbbell press','Chest','Upper chest','Triceps, front delts','Use a modest incline and avoid bouncing.'],['Cable chest fly','Chest','Pectorals','Front delts','Keep a soft elbow bend and bring arms together smoothly.'],['Push-up','Chest','Pectorals','Triceps, core','Keep a straight line from head to heels.'],['Dip','Chest','Lower chest','Triceps, front delts','Use a pain-free range and control the descent.'],
-['Pull-up','Back','Lats','Biceps, mid-back','Start from a controlled hang; avoid swinging.'],['Lat pulldown','Back','Lats','Biceps, mid-back','Drive elbows down rather than pulling with hands.'],['Barbell row','Back','Mid-back','Lats, rear delts, biceps','Brace your trunk and keep your spine neutral.'],['Chest-supported row','Back','Mid-back','Lats, rear delts, biceps','Pause briefly with shoulder blades drawn back.'],['Straight-arm rope pulldown','Back','Lats','Teres major, core','Keep elbows softly bent and ribs stacked.'],
-['Overhead press','Shoulders','Front and side delts','Triceps, upper chest','Brace your midsection; avoid excessive back arch.'],['Dumbbell lateral raise','Shoulders','Side delts','Upper traps','Raise smoothly without swinging.'],['Reverse pec deck','Shoulders','Rear delts','Mid traps, rhomboids','Move from the shoulders; keep neck relaxed.'],
-['Back squat','Legs','Quads, glutes','Adductors, core','Use a stable stance and depth you can control.'],['Romanian deadlift','Legs','Hamstrings, glutes','Spinal erectors','Hinge at the hips; keep the load close.'],['Leg press','Legs','Quads, glutes','Hamstrings','Keep hips against the pad; do not lock knees hard.'],['Leg extension','Legs','Quadriceps','—','Move smoothly and use a comfortable range.'],['Seated leg curl','Legs','Hamstrings','Calves','Control both directions; avoid lifting hips.'],
-['Dumbbell curl','Arms','Biceps','Forearms','Keep elbows near your sides; avoid body swing.'],['Cable triceps pushdown','Arms','Triceps','—','Keep upper arms still and extend fully without snapping.'],['Hammer curl','Arms','Brachialis, brachioradialis','Biceps','Keep wrists neutral and lower slowly.'],['Overhead triceps extension','Arms','Triceps long head','—','Keep ribs down and use a comfortable shoulder range.']];
-const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let filter='All';
-const muscleGuide={
-'Chest':{desc:'Pectoralis major — the main chest muscle, responsible for horizontal pressing and bringing the arms across the body.',items:[['Barbell bench press','Compound press'],['Incline dumbbell press','Upper-chest emphasis'],['Cable chest fly','Chest isolation'],['Push-up','Bodyweight press']]},
-'Back':{desc:'Lats and mid-back — build back width and thickness through vertical and horizontal pulling.',items:[['Pull-up','Vertical pull'],['Lat pulldown','Lat-focused vertical pull'],['Chest-supported row','Mid-back thickness'],['Barbell row','Compound row']]},
-'Shoulders':{desc:'Deltoids — front, side and rear heads contribute to pressing, shoulder width and pulling stability.',items:[['Overhead press','Front delts and overall strength'],['Dumbbell lateral raise','Side delts'],['Reverse pec deck','Rear delts'],['Cable lateral raise','Side-delt isolation']]},
-'Traps':{desc:'Trapezius — the upper, middle and lower fibers help elevate, retract and upwardly rotate the shoulder blades. The map highlights the upper and mid-back region.',items:[['Dumbbell or barbell shrug','Upper-trap emphasis'],['Cable face pull','Upper-back and rear-shoulder control'],['Chest-supported high row','Mid-trap and rhomboid emphasis'],['Farmer carry','Loaded shoulder-girdle stability']]},
-'Forearms':{desc:'Forearm muscles control wrist and finger movement and assist with gripping. Brachioradialis is also strongly involved in neutral-grip elbow flexion.',items:[['Reverse EZ-bar curl','Brachioradialis emphasis'],['Hammer curl','Brachioradialis and brachialis'],['Wrist curl','Wrist flexors'],['Reverse wrist curl','Wrist extensors']]},
-'Biceps':{desc:'Biceps brachii and brachialis — elbow flexors trained with curls and pulling movements.',items:[['EZ-bar curl','Biceps strength'],['Incline dumbbell curl','Biceps in a lengthened position'],['Hammer curl','Brachialis and forearms'],['Cable curl','Constant-tension curl']]},
-'Triceps':{desc:'Triceps brachii — the primary elbow extensors, with a long head that crosses the shoulder.',items:[['Cable triceps pushdown','All three heads'],['Overhead cable extension','Long-head emphasis'],['Close-grip bench press','Heavy compound press'],['Assisted dip','Compound extension']]},
-'Abs':{desc:'Abdominal wall — trains trunk flexion, bracing and resistance to extension or rotation.',items:[['Cable crunch','Loaded trunk flexion'],['Hanging knee raise','Anterior core'],['Ab-wheel rollout','Anti-extension'],['Plank','Isometric bracing']]},
-'Quadriceps':{desc:'Quadriceps — the front thigh muscles that extend the knee and support squatting and lunging.',items:[['Back squat','Compound knee and hip extension'],['Leg press','Loaded knee extension'],['Leg extension','Quad isolation'],['Bulgarian split squat','Unilateral leg strength']]},
-'Hamstrings':{desc:'Hamstrings — the back thigh muscles involved in hip extension and knee flexion.',items:[['Romanian deadlift','Hip-hinge emphasis'],['Seated leg curl','Knee-flexion isolation'],['Lying leg curl','Knee-flexion isolation'],['Good morning','Hip hinge']]},
-'Glutes':{desc:'Gluteus maximus and medius — key muscles for hip extension, pelvic control and lower-body strength.',items:[['Barbell hip thrust','Glute-focused hip extension'],['Romanian deadlift','Glutes and hamstrings'],['Squat','Compound lower-body movement'],['Cable kickback','Glute isolation']]},
-'Calves':{desc:'Gastrocnemius and soleus — the calf muscles responsible for plantar flexion at the ankle.',items:[['Standing calf raise','Gastrocnemius emphasis'],['Seated calf raise','Soleus emphasis'],['Leg-press calf raise','Loaded calf work'],['Single-leg calf raise','Unilateral control']]}
-};
-function selectMuscle(name){const data=muscleGuide[name];if(!data)return;$('muscleTitle').textContent=name;$('muscleDescription').textContent=data.desc;$('muscleExercises').innerHTML=data.items.map(x=>`<div class="muscle-exercise"><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div>`).join('');document.querySelectorAll('.hotspot').forEach(g=>g.classList.toggle('selected',g.dataset.muscle===name));$('anatomyTooltip').textContent=name;}
-document.querySelectorAll('.hotspot').forEach(g=>{g.addEventListener('pointerenter',()=>{$('anatomyTooltip').textContent=g.dataset.muscle});g.addEventListener('pointerleave',()=>{$('anatomyTooltip').textContent=$('muscleTitle').textContent==='Choose a muscle'?'Select a highlighted muscle':$('muscleTitle').textContent});g.addEventListener('click',()=>selectMuscle(g.dataset.muscle));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectMuscle(g.dataset.muscle)}})});
-
-function renderExercises(){let q=$('exerciseSearch').value.toLowerCase();let items=exercises.filter(e=>(filter==='All'||e[1]===filter)&&e.join(' ').toLowerCase().includes(q));$('exerciseGrid').innerHTML=items.map(e=>`<article class="card exercise span4"><span class="tag">${e[1]}</span><h3>${e[0]}</h3><div class="muscles">Primary: ${e[2]}</div><p>Secondary: ${e[3]}</p><p>${e[4]}</p></article>`).join('')||'<p class="muted">No exercises match that search.</p>'; $('exerciseCount').textContent=items.length+' MOVES';$('exerciseOptions').innerHTML=exercises.map(e=>`<option value="${esc(e[0])}">`).join('')}
-$('muscleFilters').addEventListener('click',e=>{let b=e.target.closest('button[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderExercises()});$('exerciseSearch').addEventListener('input',renderExercises);
-const programs={ppl:[['Day 1 · Push','Chest, shoulders, triceps'],['Day 2 · Pull','Back, rear delts, biceps'],['Day 3 · Legs','Quads, hamstrings, glutes, calves'],['Day 4 · Rest','Recovery'],['Day 5 · Push','Repeat with small variations'],['Day 6 · Pull','Repeat with small variations'],['Day 7 · Rest','Recovery']],upperlower:[['Day 1 · Upper','Chest, back, shoulders, arms'],['Day 2 · Lower','Quads, hamstrings, glutes, calves'],['Day 3 · Rest','Recovery'],['Day 4 · Upper','Upper body variations'],['Day 5 · Lower','Lower body variations'],['Days 6–7 · Rest','Recovery']],bro:[['Day 1 · Chest','Chest + optional triceps'],['Day 2 · Back','Back + optional biceps'],['Day 3 · Shoulders','Shoulders + abs'],['Day 4 · Legs','Full lower body'],['Day 5 · Arms','Biceps and triceps'],['Days 6–7 · Rest','Recovery']],fullbody:[['Day 1 · Full body','Squat, press, row, hinge, core'],['Day 2 · Rest','Recovery'],['Day 3 · Full body','Lunge, incline press, pulldown, curl'],['Day 4 · Rest','Recovery'],['Day 5 · Full body','Deadlift pattern, push, pull, legs'],['Days 6–7 · Rest','Recovery']]};
-function buildProgram(){let k=$('programSelect').value,l=$('levelSelect').value;$('programTitle').textContent=$('programSelect').selectedOptions[0].text;$('programLevel').textContent=l;$('programOutput').innerHTML='<ul class="list">'+programs[k].map(d=>`<li><b>${d[0]}</b> — ${d[1]}</li>`).join('')+'</ul><p class="muted">Suggested starting volume: '+(l==='Beginner'?'2 working sets per exercise':l==='Advanced'?'3–4 working sets per exercise':'3 working sets per exercise')+', generally 6–15 reps depending on the movement.</p>'} $('buildProgram').onclick=buildProgram;
-const getLogs=()=>JSON.parse(localStorage.getItem('nb_logs')||'[]');function renderLogs(){let a=getLogs();$('sessionCount').textContent=a.length;$('profileSets').textContent=a.length;if(!a.length){$('workoutHistory').textContent='No sets logged yet. Your first session starts here.';return}$('workoutHistory').innerHTML='<table class="table"><thead><tr><th>Date</th><th>Exercise</th><th>Weight</th><th>Reps</th></tr></thead><tbody>'+a.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.exercise)}</td><td>${x.weight} kg</td><td>${x.reps}</td></tr>`).join('')+'</tbody></table>'}
-$('addSet').onclick=()=>{let exercise=$('logExercise').value.trim(),weight=Number($('logWeight').value),reps=Number($('logReps').value);if(!exercise||$('logWeight').value===''||!Number.isFinite(weight)||weight<0||!Number.isInteger(reps)||reps<1){$('logMessage').textContent='Enter an exercise, valid weight and reps.';return}let a=getLogs();a.push({exercise,weight,reps,date:new Date().toLocaleDateString()});localStorage.setItem('nb_logs',JSON.stringify(a));$('logMessage').textContent='Set saved on this device.';$('logWeight').value='';$('logReps').value='';renderLogs()};$('clearLogs').onclick=()=>{if(confirm('Delete all workout history on this device?')){localStorage.removeItem('nb_logs');renderLogs()}};
-function calcNutrition(){let w=+$('nWeight').value,h=+$('nHeight').value,a=+$('nAge').value;if(w<=0||h<=0||a<=0){alert('Please enter valid weight, height and age.');return}let bmr=10*w+6.25*h-5*a+($('nSex').value==='male'?5:-161),maint=bmr*+$('nActivity').value,cal=Math.round((maint+ +$('nGoal').value)/50)*50,protein1=Math.round(w*1.6),protein2=Math.round(w*2.2),fat=Math.round(cal*.27/9);$('calorieResult').textContent=cal.toLocaleString();$('proteinResult').textContent=protein1+'–'+protein2;$('fatResult').textContent=fat} $('calcNutrition').onclick=calcNutrition;
-function saveProfile(){let p={name:$('profileName').value.trim(),weight:$('profileWeight').value,level:$('profileLevel').value};localStorage.setItem('nb_profile',JSON.stringify(p));$('profileMessage').textContent=' Saved.';$('profileStatus').textContent=p.name?'Saved':'Saved';if(p.weight)$('nWeight').value=p.weight} $('saveProfile').onclick=saveProfile;
-function loadProfile(){let p=JSON.parse(localStorage.getItem('nb_profile')||'null');if(p){$('profileName').value=p.name||'';$('profileWeight').value=p.weight||'';$('profileLevel').value=p.level||'Intermediate';$('profileStatus').textContent='Saved'}else $('profileStatus').textContent='Not set'} $('eraseData').onclick=()=>{if(confirm('Erase your profile and all workout history from this browser?')){['nb_profile','nb_logs'].forEach(k=>localStorage.removeItem(k));loadProfile();renderLogs();$('profileMessage').textContent=' Saved data erased.'}};
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})));renderExercises();buildProgram();renderLogs();loadProfile();calcNutrition();
-</script>
-
-</body></html>
-<style>
-#library{display:block!important}
-.navlinks button[data-go="library"]{display:inline-block!important}
-.muscle-names button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:99px;padding:10px 16px;font-weight:800}
-.muscle-names button.active{background:#20301a;border-color:var(--green);color:var(--green)}
-.muscle-names{gap:8px}
+:root{--bg:#0b0e0c;--panel:#121714;--line:#29352d;--text:#edf4ef;--muted:#9ba99f;--green:#a5f05b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0}
+.brand{color:#fff;text-decoration:none;font-weight:900;letter-spacing:.12em}.brand span,h1 em,.stat{color:var(--green);font-style:normal}
+nav{display:flex;overflow:auto;max-width:100%}nav a{color:var(--muted);text-decoration:none;padding:7px 10px;white-space:nowrap}
+h1{font-size:clamp(3rem,9vw,7rem);line-height:.9;text-align:center;margin:48px 0 28px}h2{font-size:2.2rem;margin:0 0 6px}h3{margin:0 0 8px}
+section{padding:48px 0;border-bottom:1px solid var(--line);scroll-margin-top:100px}
+.muted,small,label{color:var(--muted)}label{display:block;font-size:.85rem;margin:8px 0}
+input,select{display:block;width:100%;padding:10px;background:#080b09;color:var(--text);border:1px solid var(--line);border-radius:8px}
+.btn{background:var(--green);color:#10170c;border:0;border-radius:8px;padding:11px 16px;font-weight:800;margin-top:8px}
+.pill{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+.pill.on{border-color:var(--green);color:var(--green)}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;overflow:auto}
+.stat{font-size:2rem;font-weight:900}
+#stage{position:relative;line-height:0}#stage img{width:100%}#stage svg{position:absolute;inset:0;width:100%;height:100%}
+.hot{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:4}.hot:hover,.hot:focus,.hot.on{fill:#a5f05b47;stroke:var(--green);outline:none}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+footer{padding:30px 0;color:var(--muted)}
 </style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#home">NATTY<span>BULK</span></a>
+<nav><a href="#library">Exercises</a><a href="#programs">Programs</a><a href="#tracker">Tracker</a><a href="#nutrition">Nutrition</a><a href="#account">My profile</a></nav></div></header>
+<main class="wrap" id="home">
+<h1>BUILT BY<br><em>CONSISTENCY.</em></h1>
+
+<section>
+<p class="muted">Tap a muscle on the figure, or use the buttons, to see exercises.</p>
+<div id="stage"><img src="anatomy-atlas.png" alt="Front and back muscle illustrations">
+<svg viewBox="0 0 1536 1024">
+<g class="hot" data-m="Shoulders"><ellipse cx="350" cy="203" rx="63" ry="55"/><ellipse cx="557" cy="203" rx="63" ry="55"/><ellipse cx="941" cy="210" rx="55" ry="48"/><ellipse cx="1197" cy="210" rx="55" ry="48"/></g>
+<g class="hot" data-m="Traps"><path d="M1068 92C1045 135 1010 158 963 183L1000 231Q1038 220 1068 195Q1098 220 1136 231L1173 183C1126 158 1091 135 1068 92Z"/></g>
+<g class="hot" data-m="Chest"><ellipse cx="398" cy="235" rx="67" ry="53"/><ellipse cx="504" cy="235" rx="67" ry="53"/></g>
+<g class="hot" data-m="Biceps"><ellipse cx="325" cy="303" rx="31" ry="78" transform="rotate(15 325 303)"/><ellipse cx="580" cy="303" rx="31" ry="78" transform="rotate(-15 580 303)"/></g>
+<g class="hot" data-m="Triceps"><ellipse cx="944" cy="325" rx="35" ry="78" transform="rotate(15 944 325)"/><ellipse cx="1195" cy="325" rx="35" ry="78" transform="rotate(-15 1195 325)"/></g>
+<g class="hot" data-m="Forearms"><path d="M302 320C290 354 272 407 250 462Q264 480 280 460C300 415 315 370 333 340Z"/><path d="M603 340C620 370 635 415 655 460Q671 480 686 462C665 407 647 354 634 320Z"/><path d="M925 340C910 380 890 423 862 466Q876 484 892 467C916 430 935 385 950 350Z"/><path d="M1210 350C1225 385 1244 430 1268 467Q1284 484 1298 466C1270 423 1250 380 1235 340Z"/></g>
+<g class="hot" data-m="Abs"><rect x="420" y="270" width="75" height="178" rx="34"/></g>
+<g class="hot" data-m="Quadriceps"><ellipse cx="375" cy="535" rx="39" ry="105"/><ellipse cx="526" cy="535" rx="39" ry="105"/></g>
+<g class="hot" data-m="Calves"><ellipse cx="373" cy="757" rx="39" ry="78"/><ellipse cx="529" cy="757" rx="39" ry="78"/><ellipse cx="1004" cy="754" rx="39" ry="78"/><ellipse cx="1138" cy="754" rx="39" ry="78"/></g>
+<g class="hot" data-m="Back"><path d="M1017 218Q1070 185 1123 218L1153 340Q1110 390 1070 372Q1030 390 987 340Z"/></g>
+<g class="hot" data-m="Glutes"><ellipse cx="1034" cy="445" rx="48" ry="58"/><ellipse cx="1106" cy="445" rx="48" ry="58"/></g>
+<g class="hot" data-m="Hamstrings"><ellipse cx="1016" cy="565" rx="38" ry="100"/><ellipse cx="1126" cy="565" rx="38" ry="100"/></g>
+</svg></div>
+<div class="pills" id="muscles"></div>
+<div class="card" id="guide" aria-live="polite">Choose a muscle.</div>
+</section>
+
+<section id="library"><h2>Exercise library</h2>
+<input id="search" placeholder="Search exercises or muscles" aria-label="Search exercises"><div class="grid" id="moves"></div></section>
+
+<section id="programs"><h2>Train with a plan</h2>
+<label>Training split<select id="split"><option>Push / Pull / Legs</option><option>Upper / Lower</option><option>Body-part split</option><option>Full body</option></select></label>
+<label>Experience<select id="level"><option>Beginner</option><option selected>Intermediate</option><option>Advanced</option></select></label>
+<div class="card" id="plan"></div>
+<p class="muted">Leave 1–3 good reps in reserve on most sets. Add reps or a little weight when all sets are controlled.</p></section>
+
+<section id="tracker"><h2>Workout tracker</h2><p class="muted">Saved in this browser only.</p>
+<div class="grid"><div class="card">
+<label>Exercise<input id="ex" list="exlist"></label><datalist id="exlist"></datalist>
+<label>Weight (kg)<input id="kg" type="number" min="0" step="0.5"></label>
+<label>Reps<input id="reps" type="number" min="1"></label>
+<button class="btn" id="add">Save set</button><p id="logMsg" aria-live="polite"></p></div>
+<div class="card"><h3>History</h3><div id="history"></div><button class="pill" id="clear">Clear history</button></div></div></section>
+
+<section id="nutrition"><h2>Nutrition planner</h2>
+<div class="grid"><div class="card">
+<label>Weight (kg)<input id="w" type="number"></label><label>Height (cm)<input id="h" type="number"></label><label>Age<input id="age" type="number"></label>
+<label>Sex used for estimate<select id="sex"><option value="5">Male</option><option value="-161">Female</option></select></label>
+<label>Activity<select id="act"><option value="1.2">Mostly sitting</option><option value="1.375">Light activity</option><option value="1.55" selected>Training 3–5 days a week</option><option value="1.725">Hard training 6–7 days a week</option></select></label>
+<label>Goal<select id="goal"><option value="-300">Gentle fat loss</option><option value="0">Maintain</option><option value="250" selected>Lean gain</option></select></label>
+<button class="btn" id="calc">Calculate targets</button></div>
+<div class="card"><div class="stat" id="result" aria-live="polite">—</div>
+<h3>Meal ideas</h3><p><b>Breakfast:</b> eggs, Greek yogurt, oats and fruit.<br><b>Lunch:</b> chicken, rice, salad and olive oil.<br><b>Snack:</b> tuna sandwich or yogurt with fruit.<br><b>Dinner:</b> lean beef or fish, potatoes and vegetables.</p>
+<small>These are estimates, not medical advice. Track your average weight for 2–3 weeks and adjust gradually. Protein uses 1.6–2.2 g per kg a day.</small></div></div></section>
+
+<section id="account"><h2>My profile</h2>
+<div class="card"><label>Display name<input id="name"></label><label>Current weight (kg)<input id="pw" type="number"></label>
+<button class="btn" id="save">Save profile</button> <button class="pill" id="erase">Erase my saved data</button><p id="profMsg" aria-live="polite"></p>
+<small>Stored in this browser only. There are no online accounts.</small></div></section>
+</main>
+<footer class="wrap">NATTYBULK. Train smart, stay natural, keep showing up.</footer>
 <script>
-(() => {
-  // Browser tab title
-  document.title = 'NATTYBULK';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 
-  // Muscle buttons under the map, easier to tap on phones
-  const list = document.createElement('ul');
-  list.className = 'muscle-names';
-  Object.keys(muscleGuide).forEach(name => {
-    const item = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = name;
-    button.onclick = () => selectMuscle(name);
-    item.append(button);
-    list.append(item);
-  });
-  $('anatomyStage').after(list);
+const guide={
+Chest:'Barbell bench press, Incline dumbbell press, Cable chest fly, Push-up',
+Back:'Pull-up, Lat pulldown, Chest-supported row, Barbell row',
+Shoulders:'Overhead press, Dumbbell lateral raise, Reverse pec deck, Cable lateral raise',
+Traps:'Dumbbell or barbell shrug, Cable face pull, Chest-supported high row, Farmer carry',
+Biceps:'EZ-bar curl, Incline dumbbell curl, Hammer curl, Cable curl',
+Triceps:'Cable triceps pushdown, Overhead cable extension, Close-grip bench press, Assisted dip',
+Forearms:'Reverse EZ-bar curl, Hammer curl, Wrist curl, Reverse wrist curl',
+Abs:'Cable crunch, Hanging knee raise, Ab-wheel rollout, Plank',
+Quadriceps:'Back squat, Leg press, Leg extension, Bulgarian split squat',
+Hamstrings:'Romanian deadlift, Seated leg curl, Lying leg curl, Good morning',
+Glutes:'Barbell hip thrust, Romanian deadlift, Squat, Cable kickback',
+Calves:'Standing calf raise, Seated calf raise, Leg-press calf raise, Single-leg calf raise'};
 
-  const originalSelect = selectMuscle;
-  selectMuscle = name => {
-    originalSelect(name);
-    list.querySelectorAll('button').forEach(b =>
-      b.classList.toggle('active', b.textContent === name));
-  };
+function pick(m){
+  $('guide').innerHTML=`<h3>${m}</h3><ul>${guide[m].split(', ').map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  document.querySelectorAll('.hot,#muscles button').forEach(e=>e.classList.toggle('on',e.dataset.m===m));
+}
+$('muscles').innerHTML=Object.keys(guide).map(m=>`<button class="pill" data-m="${m}">${m}</button>`).join('');
+document.querySelectorAll('.hot,#muscles button').forEach(e=>e.onclick=()=>pick(e.dataset.m));
 
-  // Menu button for the exercise library
-  const link = document.createElement('button');
-  link.dataset.go = 'library';
-  link.textContent = 'Exercises';
-  link.onclick = () => $('library').scrollIntoView({behavior: 'smooth'});
-  document.querySelector('.navlinks').prepend(link);
+const moves=[
+['Barbell bench press','Chest, triceps, front delts','Keep shoulder blades stable and lower with control.'],
+['Incline dumbbell press','Upper chest, triceps','Use a modest incline and avoid bouncing.'],
+['Cable chest fly','Chest','Keep a soft elbow bend.'],
+['Push-up','Chest, triceps, core','Keep a straight line from head to heels.'],
+['Dip','Lower chest, triceps','Use a pain-free range.'],
+['Pull-up','Back: lats, biceps','Start from a controlled hang.'],
+['Lat pulldown','Back: lats, biceps','Drive elbows down.'],
+['Barbell row','Mid-back, lats','Brace and keep your spine neutral.'],
+['Chest-supported row','Mid-back, lats','Pause with shoulder blades drawn back.'],
+['Straight-arm rope pulldown','Back: lats','Keep elbows softly bent.'],
+['Overhead press','Shoulders, triceps','Brace and avoid arching your back.'],
+['Dumbbell lateral raise','Side delts','Raise without swinging.'],
+['Reverse pec deck','Rear delts','Keep your neck relaxed.'],
+['Back squat','Legs: quads, glutes','Use a depth you can control.'],
+['Romanian deadlift','Legs: hamstrings, glutes','Hinge at the hips and keep the load close.'],
+['Leg press','Legs: quads, glutes','Do not lock your knees hard.'],
+['Leg extension','Legs: quads','Move smoothly.'],
+['Seated leg curl','Legs: hamstrings','Control both directions.'],
+['Dumbbell curl','Arms: biceps','Keep elbows near your sides.'],
+['Cable triceps pushdown','Arms: triceps','Keep upper arms still.'],
+['Hammer curl','Arms: brachialis, forearms','Keep wrists neutral.'],
+['Overhead triceps extension','Arms: triceps','Keep your ribs down.']];
+function showMoves(){
+  const q=$('search').value.toLowerCase();
+  $('moves').innerHTML=moves.filter(m=>m.join(' ').toLowerCase().includes(q))
+    .map(m=>`<div class="card"><h3>${m[0]}</h3><div class="muted">${m[1]}</div><p>${m[2]}</p></div>`).join('')||'<p>No matches. Try another word.</p>';
+}
+$('search').oninput=showMoves;showMoves();
+$('exlist').innerHTML=moves.map(m=>`<option value="${m[0]}">`).join('');
 
-  // Empty nutrition boxes, except a saved weight
-  const saved = JSON.parse(localStorage.getItem('nb_profile') || 'null');
-  $('nWeight').value = saved?.weight || '';
-  $('nHeight').value = '';
-  $('nAge').value = '';
-  ['calorieResult', 'proteinResult', 'fatResult'].forEach(id => $(id).textContent = '—');
-})();
+const plans={
+'Push / Pull / Legs':['Push','Pull','Legs','Rest','Push','Pull','Rest'],
+'Upper / Lower':['Upper','Lower','Rest','Upper','Lower','Rest','Rest'],
+'Body-part split':['Chest','Back','Shoulders and abs','Legs','Arms','Rest','Rest'],
+'Full body':['Full body','Rest','Full body','Rest','Full body','Rest','Rest']};
+function showPlan(){
+  const sets={Beginner:'2',Intermediate:'3',Advanced:'3–4'}[$('level').value];
+  $('plan').innerHTML=plans[$('split').value].map((d,i)=>`<div><b>Day ${i+1}:</b> ${d}</div>`).join('')+`<p>${sets} working sets per exercise, 6–15 reps.</p>`;
+}
+$('split').onchange=$('level').onchange=showPlan;showPlan();
+
+function showLogs(){
+  const a=load('nb_logs',[]);
+  $('history').innerHTML=a.length?'<table><tr><th>Date</th><th>Exercise</th><th>kg</th><th>Reps</th></tr>'+a.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.exercise)}</td><td>${esc(x.weight)}</td><td>${esc(x.reps)}</td></tr>`).join('')+'</table>':'<p class="muted">No sets yet. Save your first one.</p>';
+}
+$('add').onclick=()=>{
+  const exercise=$('ex').value.trim(),weight=+$('kg').value,reps=+$('reps').value;
+  if(!exercise||$('kg').value===''||weight<0||!Number.isInteger(reps)||reps<1){$('logMsg').textContent='Enter an exercise, weight and reps.';return}
+  const ok=store('nb_logs',[...load('nb_logs',[]),{exercise,weight,reps,date:new Date().toLocaleDateString()}]);
+  $('logMsg').textContent=ok?'Set saved.':'Your browser blocked saving.';showLogs();
+};
+$('clear').onclick=()=>{if(confirm('Delete all workout history?')){localStorage.removeItem('nb_logs');showLogs()}};
+
+$('calc').onclick=()=>{
+  const w=+$('w').value,h=+$('h').value,a=+$('age').value;
+  if(!(w>0&&h>0&&a>0)){$('result').textContent='Enter weight, height and age.';return}
+  const cal=Math.round(((10*w+6.25*h-5*a+ +$('sex').value)*$('act').value+ +$('goal').value)/50)*50;
+  $('result').innerHTML=`${cal} kcal<br>${Math.round(w*1.6)}–${Math.round(w*2.2)} g protein<br>${Math.round(cal*.27/9)} g fat`;
+};
+
+function loadProfile(){
+  const p=load('nb_profile',{});
+  $('name').value=p.name||'';$('pw').value=$('w').value=p.weight||'';
+}
+$('save').onclick=()=>{
+  const ok=store('nb_profile',{...load('nb_profile',{}),name:$('name').value.trim(),weight:$('pw').value});
+  if(ok)$('w').value=$('pw').value;
+  $('profMsg').textContent=ok?'Profile saved.':'Your browser blocked saving.';
+};
+$('erase').onclick=()=>{if(confirm('Erase your profile and workout history?')){localStorage.removeItem('nb_profile');localStorage.removeItem('nb_logs');loadProfile();showLogs();$('profMsg').textContent='Saved data erased.'}};
+loadProfile();showLogs();
 </script>
+</body>
+</html>
