@@ -31,6 +31,7 @@ footer{padding:30px 0;color:var(--muted)}
 #suggest button:hover,#suggest button:focus{color:var(--green)}
 #exercise iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
 a.btn{display:inline-block;text-decoration:none}
+#exercise>.pill{margin:4px 6px 4px 0}
 </style>
 </head>
 <body>
@@ -63,7 +64,8 @@ a.btn{display:inline-block;text-decoration:none}
 <section id="library"><h2>Exercise library</h2>
 <input id="search" type="search" placeholder="Search for an exercise" aria-label="Search for an exercise" autocomplete="off">
 <div id="suggest"></div>
-<div class="card" id="exercise" aria-live="polite">Search for an exercise and pick one to see how to do it.</div></section>
+<div class="pills" id="groups"></div>
+<div class="card" id="exercise" aria-live="polite">Pick a muscle, or search for any exercise.</div></section>
 
 <section id="programs"><h2>Train with a plan</h2>
 <label>Training split<select id="split"><option>Push / Pull / Legs</option><option>Upper / Lower</option><option>Body-part split</option><option>Full body</option></select></label>
@@ -149,6 +151,23 @@ const moves=[
 // Paste a YouTube link between the quotes to play that video on the page.
 // Example: 'Push-up': 'https://www.youtube.com/watch?v=VIDEO_ID',
 const videos={
+'EZ-bar curl': '',
+'Incline dumbbell curl': '',
+'Overhead cable extension': '',
+'Close-grip bench press': '',
+'Reverse EZ-bar curl': '',
+'Wrist curl': '',
+'Cable crunch': '',
+'Hanging knee raise': '',
+'Ab-wheel rollout': '',
+'Dumbbell or barbell shrug': '',
+'Cable face pull': '',
+'Chest-supported high row': '',
+'Lying leg curl': '',
+'Barbell hip thrust': '',
+'Standing calf raise': '',
+'Seated calf raise': '',
+'Leg-press calf raise': '',
 'Barbell bench press': '',
 'Incline dumbbell press': '',
 'Cable chest fly': '',
@@ -182,19 +201,44 @@ function showExercise(m){
   $('search').value=name;
   $('suggest').innerHTML='';
 }
+// The three main exercises shown for each muscle
+const top3={
+Chest:['Barbell bench press','Incline dumbbell press','Cable chest fly'],
+Back:['Pull-up','Lat pulldown','Barbell row'],
+Shoulders:['Overhead press','Dumbbell lateral raise','Reverse pec deck'],
+Traps:['Dumbbell or barbell shrug','Cable face pull','Chest-supported high row'],
+Biceps:['EZ-bar curl','Incline dumbbell curl','Hammer curl'],
+Triceps:['Cable triceps pushdown','Overhead cable extension','Close-grip bench press'],
+Forearms:['Reverse EZ-bar curl','Hammer curl','Wrist curl'],
+Abs:['Cable crunch','Hanging knee raise','Ab-wheel rollout'],
+Quadriceps:['Back squat','Leg press','Leg extension'],
+Hamstrings:['Romanian deadlift','Seated leg curl','Lying leg curl'],
+Glutes:['Barbell hip thrust','Romanian deadlift','Back squat'],
+Calves:['Standing calf raise','Seated calf raise','Leg-press calf raise']};
+const all=[...moves];
+Object.entries(top3).forEach(([muscle,names])=>names.forEach(n=>{
+  if(!all.some(m=>m[0]===n))all.push([n,muscle,'']);
+}));
 function matches(){
   const q=$('search').value.trim().toLowerCase();
-  return moves.filter(m=>(m[0]+' '+m[1]).toLowerCase().includes(q));
+  return q?all.filter(m=>(m[0]+' '+m[1]).toLowerCase().includes(q)).slice(0,6):[];
+}
+function button(text,action,cls){
+  const b=document.createElement('button');
+  b.type='button';b.textContent=text;b.onclick=action;b.className=cls||'';
+  return b;
 }
 function suggest(){
   const found=matches();
-  $('suggest').innerHTML=found.length?'':'<p class="muted">No matches. Try another word.</p>';
-  found.forEach(m=>{
-    const b=document.createElement('button');
-    b.type='button';b.textContent=m[0];b.onclick=()=>showExercise(m);
-    $('suggest').append(b);
-  });
+  $('suggest').innerHTML=found.length||!$('search').value.trim()?'':'<p class="muted">No matches. Try another word.</p>';
+  found.forEach(m=>$('suggest').append(button(m[0],()=>showExercise(m))));
 }
+Object.keys(top3).forEach(muscle=>$('groups').append(button(muscle,e=>{
+  $('search').value='';$('suggest').innerHTML='';
+  document.querySelectorAll('#groups button').forEach(b=>b.classList.toggle('on',b===e.target));
+  $('exercise').innerHTML=`<h3>${muscle}: main exercises</h3>`;
+  top3[muscle].forEach(n=>$('exercise').append(button(n,()=>showExercise(all.find(m=>m[0]===n)),'pill')));
+},'pill')));
 $('search').oninput=$('search').onfocus=suggest;
 $('search').onkeydown=e=>{
   if(e.key==='Enter'&&matches()[0])showExercise(matches()[0]);
