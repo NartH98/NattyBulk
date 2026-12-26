@@ -74,11 +74,15 @@ a.btn{display:inline-block;text-decoration:none}
 <p class="muted">Leave 1–3 good reps in reserve on most sets. Add reps or a little weight when all sets are controlled.</p></section>
 
 <section id="tracker"><h2>Workout tracker</h2><p class="muted">Saved in this browser only.</p>
+<div class="card" id="week"></div>
 <div class="grid"><div class="card">
 <label>Exercise<input id="ex" list="exlist"></label><datalist id="exlist"></datalist>
 <label>Weight (kg)<input id="kg" type="number" min="0" step="0.5"></label>
 <label>Reps<input id="reps" type="number" min="1"></label>
-<button class="btn" id="add">Save set</button><p id="logMsg" aria-live="polite"></p></div>
+<p class="muted" id="last"></p>
+<button class="btn" id="add">Save set</button><p id="logMsg" aria-live="polite"></p>
+<label>Rest between sets<select id="rest"><option value="60">1 minute</option><option value="90" selected>1.5 minutes</option><option value="180">3 minutes</option></select></label>
+<div class="stat" id="timer" aria-live="off"></div><button class="pill" id="stop" hidden>Skip rest</button></div>
 <div class="card"><h3>History</h3><div id="history"></div><button class="pill" id="clear">Clear history</button></div></div></section>
 
 <section id="nutrition"><h2>Nutrition planner</h2>
@@ -198,6 +202,7 @@ function showExercise(m){
     ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${name} video" allowfullscreen></iframe>`
     :`<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+' proper form')}">Watch demos on YouTube</a>`;
   $('exercise').innerHTML=`<h3>${name}</h3><div class="muted">${muscles}</div><p>${cue}</p>${video}`;
+  $('exercise').append(button('Log this exercise',()=>{$('ex').value=name;showLast();$('tracker').scrollIntoView()},'pill'));
   $('search').value='';
   suggest();
 }
@@ -262,13 +267,46 @@ $('split').onchange=$('level').onchange=showPlan;showPlan();
 
 function showLogs(){
   const a=load('nb_logs',[]);
-  $('history').innerHTML=a.length?'<table><tr><th>Date</th><th>Exercise</th><th>kg</th><th>Reps</th></tr>'+a.slice().reverse().map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.exercise)}</td><td>${esc(x.weight)}</td><td>${esc(x.reps)}</td></tr>`).join('')+'</table>':'<p class="muted">No sets yet. Save your first one.</p>';
+  $('history').innerHTML=a.length?'<table><tr><th>Date</th><th>Exercise</th><th>kg</th><th>Reps</th><th></th></tr>'+a.map((x,i)=>`<tr><td>${esc(x.date)}</td><td>${esc(x.exercise)}</td><td>${esc(x.weight)}</td><td>${esc(x.reps)}</td><td><button class="pill" data-del="${i}" aria-label="Delete set">✕</button></td></tr>`).reverse().join('')+'</table>':'<p class="muted">No sets yet. Save your first one.</p>';
+  const week=a.filter(x=>x.t>Date.now()-6048e5);
+  $('week').innerHTML=`<h3>Last 7 days</h3><b>${week.length}</b> sets, <b>${Math.round(week.reduce((n,x)=>n+x.weight*x.reps,0))}</b> kg lifted in total`;
+  showLast();
 }
+function past(){
+  const name=$('ex').value.trim().toLowerCase();
+  return load('nb_logs',[]).filter(x=>x.exercise.toLowerCase()===name);
+}
+function showLast(){
+  const p=past(),l=p[p.length-1];
+  $('last').textContent=l?`Last time: ${l.weight} kg × ${l.reps}. Heaviest: ${Math.max(...p.map(x=>x.weight))} kg.`:'';
+}
+$('ex').oninput=showLast;
+$('history').onclick=e=>{
+  const i=e.target.dataset.del;
+  if(i===undefined||!confirm('Delete this set?'))return;
+  const a=load('nb_logs',[]);a.splice(+i,1);store('nb_logs',a);showLogs();
+};
+let ticking;
+function stopRest(text){clearInterval(ticking);$('timer').textContent=text||'';$('stop').hidden=true}
+function startRest(){
+  stopRest();
+  const end=Date.now()+$('rest').value*1000;
+  const tick=()=>{
+    const left=Math.ceil((end-Date.now())/1000);
+    if(left<=0)return stopRest('Rest over. Next set!');
+    $('timer').textContent=`Rest ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+  };
+  $('stop').hidden=false;tick();ticking=setInterval(tick,500);
+}
+$('stop').onclick=()=>stopRest();
 $('add').onclick=()=>{
   const exercise=$('ex').value.trim(),weight=+$('kg').value,reps=+$('reps').value;
   if(!exercise||$('kg').value===''||weight<0||!Number.isInteger(reps)||reps<1){$('logMsg').textContent='Enter an exercise, weight and reps.';return}
-  const ok=store('nb_logs',[...load('nb_logs',[]),{exercise,weight,reps,date:new Date().toLocaleDateString()}]);
-  $('logMsg').textContent=ok?'Set saved.':'Your browser blocked saving.';showLogs();
+  const before=past();
+  const ok=store('nb_logs',[...load('nb_logs',[]),{exercise,weight,reps,date:new Date().toLocaleDateString(),t:Date.now()}]);
+  const record=before.length&&weight>Math.max(...before.map(x=>x.weight));
+  $('logMsg').textContent=ok?(record?'Set saved. New weight record! 🏆':'Set saved.'):'Your browser blocked saving.';
+  showLogs();if(ok)startRest();
 };
 $('clear').onclick=()=>{if(confirm('Delete all workout history?')){localStorage.removeItem('nb_logs');showLogs()}};
 
