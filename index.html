@@ -26,6 +26,11 @@ input,select{display:block;width:100%;padding:10px;background:#080b09;color:var(
 .hot{cursor:pointer;fill:transparent;stroke:transparent;stroke-width:4}.hot:hover,.hot:focus,.hot.on{fill:#a5f05b47;stroke:var(--green);outline:none}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
 footer{padding:30px 0;color:var(--muted)}
+#suggest{max-height:260px;overflow:auto;margin-bottom:12px;background:var(--panel);border-radius:8px}
+#suggest button{display:block;width:100%;text-align:left;padding:11px 12px;background:none;color:var(--text);border:0;border-bottom:1px solid var(--line)}
+#suggest button:hover,#suggest button:focus{color:var(--green)}
+#exercise iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+a.btn{display:inline-block;text-decoration:none}
 </style>
 </head>
 <body>
@@ -56,7 +61,9 @@ footer{padding:30px 0;color:var(--muted)}
 </section>
 
 <section id="library"><h2>Exercise library</h2>
-<input id="search" placeholder="Search exercises or muscles" aria-label="Search exercises"><div class="grid" id="moves"></div></section>
+<input id="search" type="search" placeholder="Search for an exercise" aria-label="Search for an exercise" autocomplete="off">
+<div id="suggest"></div>
+<div class="card" id="exercise" aria-live="polite">Search for an exercise and pick one to see how to do it.</div></section>
 
 <section id="programs"><h2>Train with a plan</h2>
 <label>Training split<select id="split"><option>Push / Pull / Legs</option><option>Upper / Lower</option><option>Body-part split</option><option>Full body</option></select></label>
@@ -139,12 +146,61 @@ const moves=[
 ['Cable triceps pushdown','Arms: triceps','Keep upper arms still.'],
 ['Hammer curl','Arms: brachialis, forearms','Keep wrists neutral.'],
 ['Overhead triceps extension','Arms: triceps','Keep your ribs down.']];
-function showMoves(){
-  const q=$('search').value.toLowerCase();
-  $('moves').innerHTML=moves.filter(m=>m.join(' ').toLowerCase().includes(q))
-    .map(m=>`<div class="card"><h3>${m[0]}</h3><div class="muted">${m[1]}</div><p>${m[2]}</p></div>`).join('')||'<p>No matches. Try another word.</p>';
+// Paste a YouTube link between the quotes to play that video on the page.
+// Example: 'Push-up': 'https://www.youtube.com/watch?v=VIDEO_ID',
+const videos={
+'Barbell bench press': '',
+'Incline dumbbell press': '',
+'Cable chest fly': '',
+'Push-up': '',
+'Dip': '',
+'Pull-up': '',
+'Lat pulldown': '',
+'Barbell row': '',
+'Chest-supported row': '',
+'Straight-arm rope pulldown': '',
+'Overhead press': '',
+'Dumbbell lateral raise': '',
+'Reverse pec deck': '',
+'Back squat': '',
+'Romanian deadlift': '',
+'Leg press': '',
+'Leg extension': '',
+'Seated leg curl': '',
+'Dumbbell curl': '',
+'Cable triceps pushdown': '',
+'Hammer curl': '',
+'Overhead triceps extension': '',
+};
+function showExercise(m){
+  const [name,muscles,cue]=m;
+  const id=((videos[name]||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)||[])[1];
+  const video=id
+    ?`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${name} video" allowfullscreen></iframe>`
+    :`<a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(name+' proper form')}">Watch demos on YouTube</a>`;
+  $('exercise').innerHTML=`<h3>${name}</h3><div class="muted">${muscles}</div><p>${cue}</p>${video}`;
+  $('search').value=name;
+  $('suggest').innerHTML='';
 }
-$('search').oninput=showMoves;showMoves();
+function matches(){
+  const q=$('search').value.trim().toLowerCase();
+  return moves.filter(m=>(m[0]+' '+m[1]).toLowerCase().includes(q));
+}
+function suggest(){
+  const found=matches();
+  $('suggest').innerHTML=found.length?'':'<p class="muted">No matches. Try another word.</p>';
+  found.forEach(m=>{
+    const b=document.createElement('button');
+    b.type='button';b.textContent=m[0];b.onclick=()=>showExercise(m);
+    $('suggest').append(b);
+  });
+}
+$('search').oninput=$('search').onfocus=suggest;
+$('search').onkeydown=e=>{
+  if(e.key==='Enter'&&matches()[0])showExercise(matches()[0]);
+  if(e.key==='Escape')$('suggest').innerHTML='';
+};
+document.addEventListener('click',e=>{if(!e.target.closest('#search,#suggest'))$('suggest').innerHTML=''});
 $('exlist').innerHTML=moves.map(m=>`<option value="${m[0]}">`).join('');
 
 const plans={
